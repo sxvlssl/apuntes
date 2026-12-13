@@ -1,21 +1,23 @@
 #include <iostream>
 using namespace std;
 
-int main(){
+int NumeroDigitos(int entero){
 
-    int entero_inicial, entero, suma=0, n=1, digito, potencia;
-
-    //input
-    cout << "Número entero: ";
-    cin >> entero;
-
-    //main
-    entero_inicial=entero;
+    int n=1;
     while(entero/10>=1){
         entero = entero/10;
         n++;
     }
-    entero=entero_inicial;
+
+    return n;
+}
+
+bool EsNarcisista(int entero){
+
+    int entero_inicial = entero, suma=0, digito, potencia;
+
+    int n = NumeroDigitos(entero);
+
     for(int i=1; i<=n; i++){
 
         digito = entero%10;
@@ -28,7 +30,19 @@ int main(){
         suma = potencia + suma;
     }
 
-    if (suma==entero_inicial){
+    return (suma==entero_inicial);
+}
+
+int main(){
+
+    int entero;
+
+    //input
+    cout << "Número entero: ";
+    cin >> entero;
+
+    //output
+    if (EsNarcisista(entero)){
         cout << "El número es narcisista\n";
     }
     else{
